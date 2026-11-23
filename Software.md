@@ -47,15 +47,18 @@ Repository: [boxquell-languages](https://github.com/Boxquell/boxquell-languages)
 
 | Name | Id | What it is | Versions (default first) | Systems |
 |---|---|---|---|---|
-| .NET | `dotnet` | .NET SDK with the `dotnet` command, in /usr/local/dotnet | 10.0, 11.0 | debian, ubuntu |
-| Bun | `bun` | Bun runtime, package manager and bundler for JavaScript and TypeScript | - | debian, ubuntu |
-| Deno | `deno` | Deno runtime for TypeScript and JavaScript | - | debian, ubuntu |
+| C | `c` | gcc and clang with make, the gdb debugger and valgrind | - | debian, ubuntu |
+| C++ | `cpp` | g++ and clang++ with CMake, Ninja, gdb, clang-format and clang-tidy | - | debian, ubuntu |
+| Dart | `dart` | Dart SDK with the pub package manager | - | debian, ubuntu |
 | Elixir | `elixir` | Elixir with Erlang/OTP 28 and Mix, from the precompiled builds of builds.hex.pm | 1.20, 1.19, 1.18 | debian, ubuntu |
+| Free Pascal | `pascal` | Free Pascal compiler (`fpc`) with its units, from Debian | - | debian, ubuntu |
 | Go | `go` | Go toolchain in /usr/local/go | 1.27, 1.26, 1.25 | debian, ubuntu |
 | Java | `java` | Eclipse Temurin JDK with Maven and Gradle | 25, 21, 17 | debian, ubuntu |
 | Kotlin | `kotlin` | Kotlin compiler (`kotlinc`) in /usr/local/kotlin; installs the JDK from this repository | 2.4, 2.3, 2.2 | debian, ubuntu |
 | Lua | `lua` | Lua interpreter and compiler, built from source into /usr/local | 5.5, 5.4 | debian, ubuntu |
+| .NET | `dotnet` | .NET SDK with the `dotnet` command, in /usr/local/dotnet | 10.0, 11.0 | debian, ubuntu |
 | Node.js | `node` | Node.js with npm, installed to /usr/local | 24, 26, 22, 20 | debian, ubuntu |
+| Perl | `perl` | Perl from Debian with cpanminus for modules from CPAN | - | debian, ubuntu |
 | PHP | `php` | PHP command line with common extensions, from packages.sury.org | 8.5, 8.4, 8.3, 8.2 | debian |
 | Python | `python` | Python 3 managed by uv (`python3`, `uv`, `uvx`) | 3.15, 3.14, 3.13, 3.12 | debian, ubuntu |
 | Ruby | `ruby` | Ruby with gem and bundler, built from source into /usr/local | 4.0, 3.4, 3.3 | debian, ubuntu |
@@ -69,10 +72,12 @@ Repository: [boxquell-tools](https://github.com/Boxquell/boxquell-tools).
 | Name | Id | What it is | Versions (default first) | Systems |
 |---|---|---|---|---|
 | Adminer | `adminer` | Adminer, a database manager in a single PHP file for MariaDB and PostgreSQL, served with PHP's built-in web server on port 8082 and started at every boot (needs `php`; the servers come from the `mariadb` and `postgres` recipes) | - | debian, ubuntu |
+| Android SDK | `android-sdk` | Android command-line tools, platform tools, a platform and build tools, for building apps with Gradle or Flutter; installing it accepts Google's SDK licences. No emulator. | 36, 35, 34 | debian, ubuntu |
 | AWS CLI | `aws-cli` | AWS CLI v2 (`aws`), installed system-wide with AWS's own installer | - | debian, ubuntu |
 | Azure CLI | `azure-cli` | Azure CLI (`az`) from Microsoft's apt repository | - | debian, ubuntu |
 | bat | `bat` | A cat clone with syntax highlighting (`bat`) | - | debian, ubuntu |
 | Bitbucket CLI | `bitbucket-cli` | `bkt` (avivsinai/bitbucket-cli) for Bitbucket Cloud; allow your workspace with a `bitbucket` secret that sets BKT_TOKEN | - | debian, ubuntu |
+| Bun | `bun` | Bun runtime, package manager and bundler for JavaScript and TypeScript | - | debian, ubuntu |
 | C/C++ build tools | `build-essential` | gcc, g++, make and pkg-config from Debian | - | debian, ubuntu |
 | Caddy | `caddy` | Caddy (`caddy`), a web server with automatic HTTPS, from the official Debian repository; not started by itself, for example `caddy file-server --listen :2015` (port 2015 is forwarded) | - | debian, ubuntu |
 | cargo-binstall | `cargo-binstall` | cargo-binstall (`cargo binstall`), installs Rust tools as prebuilt binaries instead of compiling them (needs `rust`) | - | debian, ubuntu |
@@ -81,10 +86,12 @@ Repository: [boxquell-tools](https://github.com/Boxquell/boxquell-tools).
 | Composer | `composer` | Dependency manager for PHP (`composer`) | - | debian |
 | Confluence CLI | `confluence-cli` | `confluence` (pchuri/confluence-cli) for Confluence Cloud; allow your site with a `confluence` secret that sets CONFLUENCE_API_TOKEN | - | debian, ubuntu |
 | Delve | `delve` | Delve (`dlv`), the Go debugger (needs `go`) | - | debian, ubuntu |
+| Deno | `deno` | Deno runtime for TypeScript and JavaScript | - | debian, ubuntu |
 | Docker | `docker` | Docker Engine with Buildx and Compose; containers use the sandbox's network (`--network host`) | - | debian |
 | ESLint | `eslint` | ESLint (`eslint`) as a global npm package (needs `node`) | - | debian, ubuntu |
 | fd | `fd` | Fast, friendly alternative to find (`fd`) | - | debian, ubuntu |
 | FFmpeg | `ffmpeg` | FFmpeg and ffprobe for converting audio and video | - | debian, ubuntu |
+| Flutter | `flutter` | Flutter SDK with its own Dart, for web apps and, with the Android SDK, Android apps | - | debian, ubuntu |
 | fzf | `fzf` | Command-line fuzzy finder (`fzf`) | - | debian, ubuntu |
 | Git | `git` | git with Git LFS from Debian | - | debian, ubuntu |
 | GitHub CLI | `gh` | `gh`, with github.com allowed for git and the API | - | debian, ubuntu |
@@ -100,6 +107,7 @@ Repository: [boxquell-tools](https://github.com/Boxquell/boxquell-tools).
 | just | `just` | `just`, a command runner for project recipes (justfile) | - | debian, ubuntu |
 | kubectl | `kubectl` | kubectl, the Kubernetes command-line client (latest stable release, checksum verified) | - | debian, ubuntu |
 | Laravel installer | `laravel` | The Laravel installer (`laravel new`), installed with Composer (needs `composer`) | - | debian, ubuntu |
+| Lazarus | `lazarus` | Lazarus build tools for Free Pascal projects: `lazbuild` and the component library, to build Lazarus projects without the IDE window | - | debian, ubuntu |
 | Mailpit | `mailpit` | Mailpit, which catches outgoing mail: SMTP on 127.0.0.1:1025, web UI on port 8025; started at every boot | - | debian, ubuntu |
 | MariaDB | `mariadb` | MariaDB server and the `mariadb`/`mysql` clients (Debian ships MariaDB, not MySQL), started at every boot and listening on localhost only; the user and database `dev` exist, without a password (local socket) | - | debian, ubuntu |
 | Netlify CLI | `netlify` | `netlify` for deploying to Netlify (installs Node.js); set a `netlify` secret on NETLIFY_AUTH_TOKEN to log in | - | debian, ubuntu |
