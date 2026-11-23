@@ -6,8 +6,14 @@
 
 **Use**
 - [[Sandboxes]]
+- [[Project File]]
+- [[Review Mode]]
+- [[Tasks]]
+- [[Snapshots and Templates]]
 - [[Network]]
 - [[Secrets]]
+- [[Config Tab and Credentials]]
+- [[Usage and Costs]]
 - [[SSH Keys for Git]]
 - [[Software]]
 - [[Operating Systems]]

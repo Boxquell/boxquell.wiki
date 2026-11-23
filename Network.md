@@ -44,6 +44,53 @@ In whitelist mode a connection must go to an address that an allowed name resolv
 > [!NOTE]
 > Git over SSH needs the port allowed: `boxquell allow mybox github.com:22`.
 
+## Rules that end by themselves
+
+```sh
+boxquell allow mybox registry.npmjs.org --for 2h     # 30m, 2h, 1d
+boxquell read  mybox docs.example.com --for 1d
+```
+
+`--for` ends the rule after that long. The rule form in the app has a choice of duration, and the notifications offer "for 1 hour" next to Allow.
+
+## Read-only rules
+
+```sh
+boxquell read mybox docs.example.com
+```
+
+A read-only rule lets web requests that fetch through (GET, HEAD and OPTIONS) and refuses those that send or change something (POST and the like).
+
+- It works for websites. For HTTPS, Boxquell looks into the requests and answers with a certificate of the sandbox's own authority. The sandbox trusts it.
+- Other kinds of connection to a read-only destination are refused, because they cannot be checked.
+
+## Data limits
+
+```sh
+boxquell set mybox --upload-limit 200 --download-limit 2000    # MiB per run; 0 for no limit
+```
+
+When the sandbox has sent or received that much to or from destinations outside, its network is cut off until you let it continue. The interface offers to let it continue. Data limits count what passes to and from destinations outside, not the terminal or the project folder.
+
+## Speed limits
+
+```sh
+boxquell set mybox --download-speed 2000 --upload-speed 500    # kbit per second; 0 for no limit
+```
+
+The limits apply at once, also to open connections. They are also under Network in the app.
+
+## Traffic statistics
+
+The Network tab of a sandbox shows what it sent and received per hour or day, and the destinations that carried most of it.
+
+## What opens by itself
+
+What installed software and the system's package manager need is open by itself. It is shown under Network, and you can switch each destination off. Before an install, a sheet lists what comes along and which destinations it opens.
+
+> [!NOTE]
+> If you switch off a destination that installed software needs, that software may stop working. The log shows what was refused (`boxquell logs mybox --blocked`).
+
 ## Global rules
 
 Denies no sandbox can undo, and allows every sandbox gets.
@@ -77,6 +124,8 @@ Each DNS lookup and connection attempt is recorded with destination, verdict, ru
 
 ![The network log with filters](images/network-log.png)
 
+Allowed connections in the log have a **Block** button, to block that destination from there.
+
 ## Notifications
 
 When a connection is blocked you get a desktop notification and a message in the UI with a button to allow the destination. Each destination is announced at most once a minute; every attempt is in the log either way. The Notifications page lists blocked connections to allow, ignore or dismiss.
@@ -96,4 +145,4 @@ Boxquell also warns when an installed agent has no credential.
 
 The guest is IPv4-only, and UDP other than DNS is refused, so there is no QUIC; clients fall back to TCP. A gateway on your own computer (`localhost`) is reachable from the sandbox as `10.0.2.2`.
 
-Next: [[Secrets]] | [[Security Model]] | [[Command Reference]]
+Next: [[Usage and Costs]] | [[Secrets]] | [[Security Model]] | [[Command Reference]]

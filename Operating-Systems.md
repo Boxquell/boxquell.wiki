@@ -11,18 +11,18 @@ boxquell new mybox --os ubuntu # downloads the system on first use
 
 ## Systems
 
-| Id | System | Recipes that fit | Backends |
-|---|---|---|---|
-| `debian` | Debian 13 (default) | all official recipes | krun, qemu |
-| `debian-12` | Debian 12 | all official recipes | krun, qemu |
-| `ubuntu` | Ubuntu 24.04 | agents, Node.js, Python, Go, Rust and most tools | krun |
-| `ubuntu-22-04` | Ubuntu 22.04 | agents, Node.js, Python, Go, Rust and most tools | krun |
-| `ubuntu-26-04` | Ubuntu 26.04 LTS | agents, Node.js, Python, Go, Rust and most tools | krun |
-| `alpine` | Alpine 3 | none yet | krun |
-| `arch` | Arch Linux (x86_64 only) | none yet | krun |
-| `alma` | AlmaLinux 9 | none yet | krun |
-| `alma-10` | AlmaLinux 10 | none yet | krun |
-| `alma-8` | AlmaLinux 8 | none yet | krun |
+| Id | System | Group | Version | What it is |
+|---|---|---|---|---|
+| `debian` | Debian 13 | debian | 13 | Debian stable. The default; every official recipe is written for it. |
+| `debian-12` | Debian 12 | debian | 12 | Debian oldstable (bookworm). Brings its own kernel, so it also runs on the qemu backend. |
+| `alma-10` | AlmaLinux 10 | alma | 10 | Free rebuild of Red Hat Enterprise Linux (RPM, dnf). libkrun backend only. |
+| `alma` | AlmaLinux 9 | alma | 9 | Free rebuild of Red Hat Enterprise Linux (RPM, dnf). libkrun backend only. |
+| `alma-8` | AlmaLinux 8 | alma | 8 | Free rebuild of Red Hat Enterprise Linux (RPM, dnf). libkrun backend only. |
+| `alpine` | Alpine 3 | alpine | 3 | Small and quick to build. No official recipes yet; libkrun backend only. |
+| `arch` | Arch Linux | arch | rolling | Rolling release, always the newest packages. x86_64 only (Arch has no official ARM64 image); libkrun backend only. |
+| `ubuntu-26-04` | Ubuntu 26.04 LTS | ubuntu | 26.04 | Ubuntu 26.04 LTS. Agents, Node.js, Python, Go, Rust and most tools work; libkrun backend only. |
+| `ubuntu` | Ubuntu 24.04 | ubuntu | 24.04 | Ubuntu LTS. Agents, Node.js, Python, Go, Rust and most tools work; libkrun backend only. |
+| `ubuntu-22-04` | Ubuntu 22.04 | ubuntu | 22.04 | Ubuntu 22.04 LTS. Agents, Node.js, Python, Go, Rust and most tools work; libkrun backend only. |
 
 Every version of a system is its own definition with its own id. Definitions that share a `group` appear as one system with a version chooser in the wizard.
 

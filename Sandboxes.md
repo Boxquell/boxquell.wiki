@@ -22,6 +22,8 @@ boxquell new mybox --workspace . --cpus 4 --ram 8192 --disk 40 --os ubuntu --wit
 | `--allow <HOST[:PORT]>` | Destination to allow (repeatable) | none |
 | `--secret <NAME>` | Host secret to make usable (repeatable) | none |
 | `--with <RECIPE>` | Recipes to install right away | none |
+| `--review` | Review mode, see [[Review Mode]] | off |
+| `--template <NAME>` | Start from a template, see [[Snapshots and Templates]] | none |
 
 Without a name, `boxquell new` opens an interactive form. The desktop app and web UI have a wizard with operating system tiles (see [[Operating Systems]]).
 
@@ -48,6 +50,32 @@ boxquell set mybox --env KEY=value
 ```
 
 Changes apply from the next start. A disk can only grow. `--workdir default` returns to `/workspace`. `--autostart` takes an installed agent's name such as `orca`, or a command; repeat it for several, and `none` clears. `--env KEY=` removes a variable.
+
+## Stop when idle
+
+A sandbox with no terminal open, hardly any CPU use and no data to or from outside is stopped after a time you set.
+
+```sh
+boxquell config idle-stop-minutes 30     # for all sandboxes
+boxquell set mybox --idle-stop 60        # for one sandbox
+boxquell set mybox --idle-stop -1        # back to the setting of all sandboxes
+```
+
+`0` means never. In the app: Settings, General for all sandboxes, and the sandbox's Settings for one.
+
+## Remove and update software
+
+```sh
+boxquell add mybox node@22               # install
+boxquell remove mybox node               # take it out again
+boxquell add mybox node --again          # run the install again, e.g. to update it
+```
+
+In the app, a software card has Remove, and Update when its recipe offers a newer version or has changed. Removing runs the recipe's `uninstall` script. Without one, removing only takes the recipe off the list. Software that something else installed requires cannot be removed first. See [[Writing Recipes]].
+
+## Snapshots, templates, project file
+
+Save the disk with `boxquell snapshot` and start new sandboxes from a template: [[Snapshots and Templates]]. Describe a sandbox in the project folder: [[Project File]].
 
 ## Project root and shares
 
@@ -87,4 +115,4 @@ Every sandbox is then an ssh host named `boxquell-<name>`, started on demand. VS
 
 The IDE needs network access inside the sandbox. Install the recipes `vscode-remote` or `jetbrains-remote`, which open the hosts the IDE needs. `code-server` runs VS Code in the browser. See [[Software]]. Without `--install`, `ssh-config` prints the configuration instead.
 
-Next: [[Network]] | [[Software]] | [[Secrets]]
+Next: [[Project File]] | [[Review Mode]] | [[Network]] | [[Software]] | [[Secrets]]

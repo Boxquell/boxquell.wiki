@@ -45,4 +45,16 @@ boxquell claude-settings mybox --clear
 
 The file is a Claude Code settings file, for example with `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` and model names. The sandbox receives it as its managed settings with the token replaced by a placeholder. The token becomes a secret of that sandbox, and the gateway is added to the allowed destinations. Without a file, it uses this computer's managed settings. A gateway on your own computer (`localhost`) is reachable from the sandbox as `10.0.2.2`.
 
+### Key helper
+
+A key helper in the settings (`apiKeyHelper`), as used for sign-in through a company account, keeps running on this computer. Boxquell calls it, refreshes the key before it runs out and puts it into the sandbox's requests. The sandbox only has a placeholder.
+
+### This computer's managed settings
+
+Without a file name, `boxquell claude-settings mybox` takes this computer's managed settings, with their drop-in files (`managed-settings.d`). In the app this is one button.
+
+## Keys for installed software
+
+Software that needs a key has a field for it on the Config tab. See [[Config Tab and Credentials]]. Token use per key is on [[Usage and Costs]].
+
 Next: [[SSH Keys for Git]] | [[Agent Configuration]] | [[Security Model]]

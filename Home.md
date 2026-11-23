@@ -43,6 +43,13 @@ The sandbox has one network device. Its other end is a network stack inside the 
 | 🖥️ | **Operating systems** | Debian, Ubuntu, Alpine, Arch and AlmaLinux definitions. See [[Operating Systems]]. |
 | 🖱️ | **CLI, desktop app, web UI** | One place for any number of sandboxes. See [[Desktop App and Web UI]]. |
 | 🤝 | **MCP server** | An assistant on your computer can create sandboxes, run commands in them and read the network log. See [[MCP Server]]. |
+| 🔍 | **Review mode** | The sandbox works on a copy of the project; you take over its changes after a look. See [[Review Mode]]. |
+| 🕐 | **Tasks** | Give an agent a task to work through in the background. See [[Tasks]]. |
+| 📸 | **Snapshots and templates** | Go back to an earlier disk, or start new sandboxes from a saved one. See [[Snapshots and Templates]]. |
+| 📊 | **Usage and costs** | Tokens per key, sandbox and model, an estimated cost and limits per day. See [[Usage and Costs]]. |
+| 📄 | **Project file** | A `boxquell.toml` describes a project's sandbox. See [[Project File]]. |
+| ⚙️ | **Config tab** | Settings and keys of installed software. See [[Config Tab and Credentials]]. |
+| ⏱️ | **Finer network rules** | Rules that end by themselves, read-only rules, data and speed limits, traffic statistics. See [[Network]]. |
 | 🛑 | **Emergency stop** | One switch cuts every sandbox off at once. |
 
 ## Quick links
