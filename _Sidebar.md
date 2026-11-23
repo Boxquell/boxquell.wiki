@@ -12,6 +12,7 @@
 - [[Software]]
 - [[Operating Systems]]
 - [[Agent Configuration]]
+- [[MCP Server]]
 - [[Desktop App and Web UI]]
 
 **Reference**

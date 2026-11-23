@@ -37,6 +37,7 @@ Every top-level `boxquell` command, one line each. Run `boxquell <command> --hel
 |---|---|
 | `secret` | Manage credentials that stay on the host (`set`, `ls`, `rm`, `attach`) |
 | `ssh-keys` | SSH keys of this computer a sandbox may use |
+| `mcp` | Serve the Model Context Protocol on standard input and output, for assistants on this computer. See [[MCP Server]] |
 | `claude-settings` | Give a sandbox Claude Code settings, e.g. for a LiteLLM gateway |
 
 ## Software and systems

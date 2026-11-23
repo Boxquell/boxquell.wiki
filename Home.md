@@ -42,6 +42,7 @@ The sandbox has one network device. Its other end is a network stack inside the 
 | 🧩 | **Recipes** | Agents, languages, tools and IDEs from git repositories. See [[Software]]. |
 | 🖥️ | **Operating systems** | Debian, Ubuntu, Alpine, Arch and AlmaLinux definitions. See [[Operating Systems]]. |
 | 🖱️ | **CLI, desktop app, web UI** | One place for any number of sandboxes. See [[Desktop App and Web UI]]. |
+| 🤝 | **MCP server** | An assistant on your computer can create sandboxes, run commands in them and read the network log. See [[MCP Server]]. |
 | 🛑 | **Emergency stop** | One switch cuts every sandbox off at once. |
 
 ## Quick links
